@@ -486,6 +486,113 @@ details > summary::-webkit-details-marker {
   outline-color: var(--ink);
 }
 
+/* Reviews: a water bead rolls down each card's right edge as it arrives and leaves a gloss streak. */
+.rb {
+  pointer-events: none;
+  position: absolute;
+  top: 1.75rem;
+  bottom: 1.75rem;
+  right: -6.5px;
+  width: 12px;
+}
+.rb-streak {
+  position: absolute;
+  inset: 0 auto 0 5px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, rgba(238, 240, 242, 0.75) 10%, rgba(238, 240, 242, 0.4) 80%, transparent);
+  opacity: 0.6;
+  transform-origin: top;
+}
+.rb-carrier {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(-100%);
+}
+.rb-drop {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, #fff 0 16%, transparent 26%),
+    radial-gradient(circle at 35% 30%, rgba(212, 250, 76, 0.55), rgba(29, 36, 16, 0.4) 60%, rgba(212, 250, 76, 0.7));
+  box-shadow:
+    0 0 0 1px rgba(212, 250, 76, 0.85),
+    2px 4px 6px rgba(0, 0, 0, 0.55);
+}
+.rv .rb-streak {
+  transform: scaleY(0);
+}
+.rv-in .rb-streak {
+  animation: rb-streak 1.9s cubic-bezier(0.55, 0, 0.75, 0.6) both;
+  animation-delay: calc(var(--d, 0s) + 0.55s);
+}
+.rv-in .rb-carrier {
+  animation: rb-roll 1.9s cubic-bezier(0.55, 0, 0.75, 0.6) both;
+  animation-delay: calc(var(--d, 0s) + 0.55s);
+}
+.rv-in .rb-drop {
+  animation: rb-stretch 1.9s ease-in both;
+  animation-delay: calc(var(--d, 0s) + 0.55s);
+}
+/* it gathers at the top, hangs a moment, then runs and drops off the bottom corner */
+@keyframes rb-roll {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  8% {
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(calc(-100% + 4px));
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes rb-streak {
+  0%,
+  20% {
+    transform: scaleY(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0.6;
+  }
+}
+@keyframes rb-stretch {
+  0%,
+  25% {
+    transform: scale(0.6);
+  }
+  45% {
+    transform: scale(1, 1.18);
+  }
+  100% {
+    transform: scale(0.9, 1.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv .rb-streak {
+    transform: none;
+  }
+  .rv-in .rb-streak,
+  .rv-in .rb-carrier,
+  .rv-in .rb-drop {
+    animation: none;
+  }
+}
+
 /* Reviews: a polisher pad buffs the stars one by one. */
 .buff-star {
   color: var(--volt);

@@ -29,7 +29,7 @@
 - Prices: an inspection light over the cards (follows the mouse, sits still on phones); swirl marks show as broken rings around it: plenty on Refresh, faint on Signature, none on Correct & Coat.
 - How it goes: every step card carries a paint depth gauge that reads its microns as it arrives (118 → 118 → 115 → 116 µm).
 - Inside the studio: the photos arrive dull and come up rich one by one, like conditioned leather.
-- Reviews: a small spinning polisher pad buffs the five rating stars to a shine.
+- Reviews: a small spinning polisher pad buffs the five rating stars to a shine. As each card arrives, one water bead (the ticker's) gathers at its right edge, rolls down it and leaves a gloss streak (CSS, `.rb`; only when the card arrives by scroll, otherwise just the streak).
 - FAQ: answers open behind a drying blade, a bright line pulling across like water off glass.
 - Book: sending the request fires a foam-cannon burst that rinses away to the confirmation.
 - Visit: a little drive-through: a dusty car rolls into the studio bay and comes out gleaming.

@@ -40,7 +40,7 @@ export function Reviews() {
 
         <ul className="grid gap-4 max-sm:grid-cols-1 sm:grid-cols-2 lg:col-span-8 phone:gap-2.5">
           {list.map((r, i) => (
-            <Reveal as="li" key={r.name} delay={(i % 2) * 0.08} className={clsx("flex flex-col rounded-3xl border border-line bg-carbon p-6 md:p-7 phone:rounded-2xl phone:p-4", i % 2 === 1 && "sm:translate-y-10 phone:translate-y-0")}>
+            <Reveal as="li" key={r.name} delay={(i % 2) * 0.08} className={clsx("relative flex flex-col rounded-3xl border border-line bg-carbon p-6 md:p-7 phone:rounded-2xl phone:p-4", i % 2 === 1 && "sm:translate-y-10 phone:translate-y-0")}>
               <div className="flex items-center gap-3">
                 <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-steel-2 text-sm font-bold">
                   {initialsOf(r.name)}
@@ -57,11 +57,28 @@ export function Reviews() {
                 ★★★★★
               </p>
               <p className="mt-3 leading-relaxed text-pearl/90 phone:mt-1 phone:text-[0.9rem] phone:leading-snug">{r.text}</p>
+              <RollingBead />
             </Reveal>
           ))}
         </ul>
       </div>
     </section>
+  );
+}
+
+/**
+ * As the card arrives, one water bead (the ticker's and the rain test's) rolls down its right edge
+ * and leaves a gloss streak on it, the way a bead runs off a coated panel. Plays only when the card
+ * arrives by scroll (.rv-in); otherwise, and with reduced motion, just the finished streak shows.
+ */
+function RollingBead() {
+  return (
+    <span aria-hidden className="rb">
+      <span className="rb-streak" />
+      <span className="rb-carrier">
+        <span className="rb-drop" />
+      </span>
+    </span>
   );
 }
 
