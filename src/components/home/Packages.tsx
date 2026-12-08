@@ -115,7 +115,7 @@ export function Packages() {
         <span className="t-label mr-2 text-mist phone:mr-0 phone:shrink-0">{t("Add-ons")}</span>
         {addOns[biz.lang].map((a) => (
           <span key={a.name} className="rounded-full border border-line px-4 py-2 text-sm phone:shrink-0 phone:whitespace-nowrap phone:px-3 phone:py-1.5 phone:text-[0.8rem]">
-            {a.name} <span className="text-mist">· {a.price}</span>
+            {a.name} <span className="text-[#464c54]">· {a.price}</span>
           </span>
         ))}
       </Reveal>
