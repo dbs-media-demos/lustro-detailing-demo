@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import clsx from "clsx";
 import matte from "@/assets/photos/matte-studio.jpg";
 import { useBiz } from "@/components/preview/BizContext";
 import { PhoneIcon } from "@/components/layout/MobileBar";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { useArrive } from "@/components/ui/useArrive";
 import { packages, sizes } from "@/content/offer";
 import { telOf } from "@/lib/biz-core";
 import { useT } from "@/lib/i18n";
@@ -41,6 +42,10 @@ export function Book() {
   const [day, setDay] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState<{ name: string; day: string } | null>(null);
+  // a band of studio light sweeps once across the matte car as the section arrives (.book-sweep:
+  // scroll-linked where the browser has scroll timelines, else timed on arrival; desktop only)
+  const photo = useRef<HTMLDivElement>(null);
+  useArrive(photo, "sweep-wait", "sweep-go", "0px 0px -20% 0px");
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- dates depend on the visitor's clock
@@ -67,10 +72,13 @@ export function Book() {
   };
 
   return (
-    <section id="book" aria-labelledby="book-title" className="relative overflow-hidden bg-ink phone:order-9 phone:bg-carbon">
+    <section id="book" aria-labelledby="book-title" className="relative overflow-clip bg-ink phone:order-9 phone:bg-carbon">
       <div className="grid lg:grid-cols-2">
-        <div className="relative min-h-[60svh] lg:min-h-full phone:min-h-[14.5rem]">
+        <div ref={photo} className="relative min-h-[60svh] overflow-clip lg:min-h-full phone:min-h-[14.5rem]">
           <Image src={matte} alt={t("A satin black car waiting in a bright, clean studio bay")} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <div aria-hidden className="book-sweep absolute inset-0 phone:hidden">
+            <Image src={matte} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover brightness-[3] contrast-[1.15] saturate-[0.8]" />
+          </div>
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,8,10,0.2),rgba(7,8,10,0.85))]" />
           <div className="absolute inset-x-0 bottom-0 p-[var(--gutter)] pb-12 phone:pb-4">
             <SectionLabel text={t("08 — Book")} />

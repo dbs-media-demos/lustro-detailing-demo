@@ -486,6 +486,55 @@ details > summary::-webkit-details-marker {
   outline-color: var(--ink);
 }
 
+/* Book: a band of studio light sweeps across the matte car. A brightened copy of the photo shows
+   through a narrow diagonal band in a gradient mask; --sweep carries the band from off the left
+   edge (-35%) to off the right (135%). */
+@property --sweep {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -35%;
+}
+.book-sweep {
+  pointer-events: none;
+  --sweep: -35%;
+  -webkit-mask-image: linear-gradient(104deg, transparent calc(var(--sweep) - 15%), rgba(0, 0, 0, 0.75) calc(var(--sweep) - 4%), #000 var(--sweep), rgba(0, 0, 0, 0.75) calc(var(--sweep) + 4%), transparent calc(var(--sweep) + 15%));
+  mask-image: linear-gradient(104deg, transparent calc(var(--sweep) - 15%), rgba(0, 0, 0, 0.75) calc(var(--sweep) - 4%), #000 var(--sweep), rgba(0, 0, 0, 0.75) calc(var(--sweep) + 4%), transparent calc(var(--sweep) + 15%));
+}
+/* the softbox itself: a faint cool veil in the same band */
+.book-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(226, 234, 244, 0.22);
+  mix-blend-mode: screen;
+}
+@keyframes book-sweep {
+  from {
+    --sweep: -35%;
+  }
+  to {
+    --sweep: 135%;
+  }
+}
+.sweep-go .book-sweep {
+  animation: book-sweep 1.9s var(--ease-in-out-quart) 0.2s both;
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (hover: hover) {
+    .book-sweep,
+    .sweep-go .book-sweep {
+      animation: book-sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 25% cover 60%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-sweep {
+    display: none;
+  }
+}
+
 /* Reviews: a water bead rolls down each card's right edge as it arrives and leaves a gloss streak. */
 .rb {
   pointer-events: none;

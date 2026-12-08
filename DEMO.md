@@ -31,7 +31,7 @@
 - Inside the studio: the photos arrive dull and come up rich one by one, like conditioned leather.
 - Reviews: a small spinning polisher pad buffs the five rating stars to a shine. As each card arrives, one water bead (the ticker's) gathers at its right edge, rolls down it and leaves a gloss streak (CSS, `.rb`; only when the card arrives by scroll, otherwise just the streak).
 - FAQ: answers open behind a drying blade, a bright line pulling across like water off glass.
-- Book: sending the request fires a foam-cannon burst that rinses away to the confirmation.
+- Book: a band of studio light sweeps once across the matte car photo as the section arrives (a brightened copy of the photo through a moving gradient mask, `@property --sweep`; scroll-linked with `animation-timeline: view()` on desktop, timed once on arrival where that's unsupported; off on phones and with reduced motion. The photo and section use `overflow-clip`, not `overflow-hidden`, so the view timeline follows the page). Sending the request fires a foam-cannon burst that rinses away to the confirmation.
 - Visit: a little drive-through: a dusty car rolls into the studio bay and comes out gleaming.
 - All of them use `components/ui/useArrive.ts` (before-state only below the fold, after hydration) or plain CSS; with reduced motion everything shows its finished state.
 
