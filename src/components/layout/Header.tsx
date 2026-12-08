@@ -45,7 +45,7 @@ export function Header() {
     <header
       className={clsx(
         "fixed inset-x-0 top-0 z-[70] border-b transition-[background-color,backdrop-filter,border-color] duration-500 phone:duration-150",
-        scrolled || open ? "border-line bg-ink/70 backdrop-blur-xl phone:bg-ink phone:backdrop-blur-none" : "border-transparent",
+        scrolled || open ? "border-line bg-ink" : "border-transparent",
       )}
     >
       <div className="flex h-[var(--header-h)] items-center justify-between gap-4 px-[var(--gutter)]">

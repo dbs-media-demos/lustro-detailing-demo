@@ -415,19 +415,77 @@ details > summary::-webkit-details-marker {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle 9rem at var(--mx) var(--my), rgba(255, 255, 255, 0.1), transparent 70%);
+  background: radial-gradient(circle 9rem at var(--mx) var(--my), var(--inspect-glow, rgba(255, 255, 255, 0.1)), transparent 70%);
 }
 .inspect-swirls {
   pointer-events: none;
   position: absolute;
   inset: 0;
   opacity: var(--swirl, 0);
-  background: repeating-radial-gradient(circle at var(--mx) var(--my), transparent 0 7px, rgba(255, 255, 255, 0.7) 7.5px, transparent 8.8px);
+  background: repeating-radial-gradient(circle at var(--mx) var(--my), transparent 0 7px, var(--swirl-c, rgba(255, 255, 255, 0.7)) 7.5px, transparent 8.8px);
   -webkit-mask: radial-gradient(circle 11rem at var(--mx) var(--my), #000 0%, transparent 72%), repeating-conic-gradient(from 8deg at var(--mx) var(--my), #000 0 9deg, transparent 9deg 14deg, #000 14deg 31deg, transparent 31deg 36deg);
   -webkit-mask-composite: source-in;
   mask: radial-gradient(circle 11rem at var(--mx) var(--my), #000 0%, transparent 72%), repeating-conic-gradient(from 8deg at var(--mx) var(--my), #000 0 9deg, transparent 9deg 14deg, #000 14deg 31deg, transparent 31deg 36deg);
   mask-composite: intersect;
 }
+/* Prices: the one bright bay on the page. A white studio: white cove, soft grey floor toward the
+   bottom, black type; lime only on the buttons. The tokens flip inside it, so text-mist and
+   border-line read on white; the featured card (.bay-dark) is gloss-black and flips them back. */
+.bay-white {
+  --mist: #565d66;
+  --line: rgba(7, 8, 10, 0.1);
+  --line-strong: rgba(7, 8, 10, 0.18);
+  --inspect-glow: rgba(7, 8, 10, 0.03);
+  --swirl-c: rgba(7, 8, 10, 0.17);
+  color: var(--ink);
+  background:
+    radial-gradient(70% 38% at 50% 100%, rgba(170, 176, 184, 0.35), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f8f9fa 46%, #eceef1 74%, #dfe2e6 100%);
+}
+.bay-white ::selection {
+  background: var(--ink);
+  color: var(--pearl);
+}
+.bay-dark {
+  --mist: #9aa2ab;
+  --line: rgba(238, 240, 242, 0.1);
+  --line-strong: rgba(238, 240, 242, 0.22);
+  --inspect-glow: rgba(255, 255, 255, 0.1);
+  --swirl-c: rgba(255, 255, 255, 0.7);
+  color: var(--pearl);
+}
+/* cards on the floor: a contact shadow and a long soft one, like a car under a softbox */
+.shadow-bay {
+  box-shadow:
+    0 1px 2px rgba(7, 8, 10, 0.05),
+    0 14px 30px -18px rgba(7, 8, 10, 0.28),
+    0 48px 80px -48px rgba(7, 8, 10, 0.35);
+}
+.shadow-bay-dark {
+  box-shadow:
+    0 2px 4px rgba(7, 8, 10, 0.18),
+    0 24px 44px -20px rgba(7, 8, 10, 0.55),
+    0 60px 100px -50px rgba(7, 8, 10, 0.6);
+}
+.bay-white .btn-ghost {
+  border-color: rgba(7, 8, 10, 0.2);
+  color: var(--ink);
+  background: #fff;
+  backdrop-filter: none;
+}
+.bay-white .btn-ghost:hover {
+  border-color: var(--volt);
+  background: var(--volt);
+}
+.bay-white .bay-dark .btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--pearl);
+  background: transparent;
+}
+.bay-white :focus-visible {
+  outline-color: var(--ink);
+}
+
 /* Reviews: a polisher pad buffs the stars one by one. */
 .buff-star {
   color: var(--volt);
