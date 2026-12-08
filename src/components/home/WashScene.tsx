@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import hood from "@/assets/photos/wipe-hood.jpg";
+import car from "@/assets/photos/wash-car.jpg";
 import { Reveal } from "@/components/ui/Reveal";
 import { Roll } from "@/components/ui/Roll";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -12,12 +12,14 @@ import { useT } from "@/lib/i18n";
 import { isPhone, isTouch, prefersReducedMotion, usePhone } from "@/lib/motion";
 
 /*
- * The signature moment: a gloss-black hood that rolls in dusty. As you scroll, snow foam slides
+ * The signature moment: the hero's own gloss-black 911 Turbo (a still rendered from the 3D scene,
+ * scripts/car-stills.mjs → wash-car.jpg) rolls in dusty. As you scroll, snow foam slides
  * down over the dirt, a rinse sheet sweeps it away left to right, water beads roll off and a
  * band of studio light crosses the clean paint while the gloss meter climbs from 14 to 96 GU.
  * Before the rinse you can wipe the dust off yourself (mouse, or a sideways swipe on phones).
  *
- * One <canvas> over the photo. The dust and foam are generated once per size (seeded noise,
+ * One <canvas> over the still, cut to the car's silhouette by a CSS mask (.wash-mask, rendered in the
+ * still's exact frame by scripts/paint-mask.mjs), so dust, foam and water only ever sit on the car. The dust and foam are generated once per size (seeded noise,
  * streaks, water spots, bubbles), so each frame is a few clipped drawImage calls. It only draws
  * while the section is on screen, at 30 fps on touch devices.
  * Reduced motion: no pinning or scrubbing; the panel sits half rinsed (a before/after) and can
@@ -159,6 +161,35 @@ function makeFoam(W: number, H: number, s: number) {
   return c;
 }
 
+/**
+ * Shades a layer by the car's own light, so dust and foam keep the car's form: brighter where a
+ * softbox lands on the paint, greyer on the flanks. Reads the still (cover-cropped like the photo)
+ * once per size; `floor` is how dark the unlit parts get.
+ */
+function shadeByCar(layer: HTMLCanvasElement, img: HTMLImageElement, floor: number) {
+  const W = layer.width;
+  const H = layer.height;
+  const nw = img.naturalWidth;
+  const nh = img.naturalHeight;
+  if (!nw || !nh) return;
+  const k = Math.max(W / nw, H / nh);
+  const car = makeCanvas(W, H).getContext("2d", { willReadFrequently: true })!;
+  car.drawImage(img, (W - nw * k) / 2, (H - nh * k) / 2, nw * k, nh * k);
+  const light = car.getImageData(0, 0, W, H).data;
+  const g = layer.getContext("2d", { willReadFrequently: true })!;
+  const im = g.getImageData(0, 0, W, H);
+  const d = im.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const l = Math.max(light[i], light[i + 1], light[i + 2]) / 255;
+    const k2 = floor + (1 - floor) * Math.min(1, l * 2.6);
+    d[i] *= k2;
+    d[i + 1] *= k2;
+    d[i + 2] *= k2;
+  }
+  g.putImageData(im, 0, 0);
+}
+
 type Bead = { x: number; y: number; r: number; v: number };
 
 export function WashScene() {
@@ -202,6 +233,8 @@ export function WashScene() {
     let raf = 0;
     let last = 0;
     let lastStep = -1;
+    let shaded = false;
+    const photo = pn.querySelector("img");
 
     const build = () => {
       const r = pn.getBoundingClientRect();
@@ -209,12 +242,18 @@ export function WashScene() {
       const dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.25 : 1.5);
       const w = Math.round(r.width * dpr);
       const h = Math.round(r.height * dpr);
-      if (dust && Math.abs(w - W) < 40 && Math.abs(h - H) < 40) return;
+      const lit = !!photo?.complete && !!photo.naturalWidth;
+      if (dust && (shaded || !lit) && Math.abs(w - W) < 40 && Math.abs(h - H) < 40) return;
       W = cv.width = w;
       H = cv.height = h;
       s = dpr * Math.max(0.7, Math.min(1.3, r.width / 1200));
       dust = makeDust(W, H, s);
       foam = makeFoam(W, H, s);
+      shaded = lit;
+      if (photo && lit) {
+        shadeByCar(dust, photo, 0.62);
+        shadeByCar(foam, photo, 0.66);
+      }
       dirt = makeCanvas(W, H);
       dirt.getContext("2d")!.drawImage(dust, 0, 0);
       const rand = rng(23);
@@ -252,7 +291,8 @@ export function WashScene() {
         ctx.lineTo(W, H);
         ctx.closePath();
         ctx.clip();
-        ctx.globalAlpha = 1 - f * 0.4;
+        // a film, not a coat: the car's lines and reflections show through the dust
+        ctx.globalAlpha = 0.72 * (1 - f * 0.4);
         ctx.drawImage(dirt, 0, 0);
         ctx.globalAlpha = 1;
         if (f > 0) {
@@ -263,7 +303,7 @@ export function WashScene() {
           ctx.lineTo(W, 0);
           ctx.closePath();
           ctx.clip();
-          ctx.globalAlpha = 0.96;
+          ctx.globalAlpha = 0.94;
           ctx.drawImage(foam, 0, 0);
           ctx.restore();
         }
@@ -410,6 +450,12 @@ export function WashScene() {
     );
     io.observe(pn);
     ro.observe(pn);
+    // the still arrives (lazy): shade the dust and foam by its light
+    const onPhoto = () => {
+      build();
+      draw(0);
+    };
+    photo?.addEventListener("load", onPhoto);
     window.addEventListener("scroll", onScroll, { passive: true });
     cv.addEventListener("pointermove", wipe);
     cv.addEventListener("pointerleave", endWipe);
@@ -420,6 +466,7 @@ export function WashScene() {
       io.disconnect();
       ro.disconnect();
       window.removeEventListener("scroll", onScroll);
+      photo?.removeEventListener("load", onPhoto);
       cv.removeEventListener("pointermove", wipe);
       cv.removeEventListener("pointerleave", endWipe);
       cv.removeEventListener("pointerup", endWipe);
@@ -433,8 +480,8 @@ export function WashScene() {
       <div ref={outer} className={clsx("relative phone:hidden", still ? "" : "h-[340vh] md:h-[380vh]")}>
         <div className={clsx("top-0 flex h-[100svh] flex-col overflow-hidden", !still && "sticky")}>
           <div ref={panel} className="group relative flex-1 overflow-hidden">
-            <Image src={hood} alt={t("The gloss-black hood and windscreen of an SUV under studio lights")} fill sizes="100vw" quality={75} className="object-cover object-[50%_65%]" />
-            <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full touch-pan-y md:cursor-none" />
+            <Image src={car} alt={t("A gloss-black 1975 Porsche 911 Turbo under studio lights")} fill sizes="100vw" quality={82} className="object-cover" />
+            <canvas ref={canvas} aria-hidden className="wash-mask absolute inset-0 h-full w-full touch-pan-y md:cursor-none" />
             <div ref={glint} aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-full opacity-0 mix-blend-screen" style={{ background: "linear-gradient(100deg, transparent 35%, rgba(255,255,255,0.28) 48%, rgba(212,250,76,0.18) 50%, rgba(255,255,255,0.22) 52%, transparent 65%)" }} />
             <div
               ref={cursor}
@@ -517,9 +564,11 @@ function WashStacked() {
       </Reveal>
       <div ref={ref} className="mt-4">
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
-          <Image src={hood} alt={t("The gloss-black hood and windscreen of an SUV under studio lights")} fill sizes="(max-width: 767px) 100vw, 60vw" quality={60} className="object-cover object-[50%_65%]" />
-          <div aria-hidden className="rinse">
-            <div className="rinse-dust" />
+          <Image src={car} alt={t("A gloss-black 1975 Porsche 911 Turbo under studio lights")} fill sizes="(max-width: 767px) 100vw, 60vw" quality={70} className="object-cover" />
+          <div aria-hidden className="wash-mask absolute inset-0">
+            <div className="rinse">
+              <div className="rinse-dust" />
+            </div>
           </div>
         </div>
         <p className="t-lead mt-3">

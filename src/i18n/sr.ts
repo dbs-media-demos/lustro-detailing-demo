@@ -59,7 +59,7 @@ export const sr: Record<string, string> = {
 
   // ── The wash ──
   "01 — The wash": "01 — Pranje",
-  "The gloss-black hood and windscreen of an SUV under studio lights": "Sjajna crna hauba i vetrobran džipa pod svetlima studija",
+  "A gloss-black 1975 Porsche 911 Turbo under studio lights": "Sjajni crni Porsche 911 Turbo iz 1975. pod svetlima studija",
   "Every car rolls in like this.": "Svaki auto stigne ovakav.",
   "Snow foam lifts the grit first,": "Aktivna pena prvo podigne prljavštinu,",
   "so nothing scratches on the way off.": "da ništa ne izgrebe lak dok silazi.",

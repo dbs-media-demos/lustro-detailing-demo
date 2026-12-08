@@ -6,7 +6,6 @@ Each one is re-graded by `scripts/grade.mjs` into `src/assets/photos/`.
 | File | Source | Photographer |
 |---|---|---|
 | hero-studio.jpg | https://unsplash.com/photos/parked-black-car-HNCSCpWrVJA | @villekaisla |
-| wipe-hood.jpg | https://unsplash.com/photos/a-black-suvs-front-end-is-depicted-Xq638enBhTc | @robwingate |
 | foam-gt3.jpg | https://unsplash.com/photos/sports-car-washing-in-garage-pRppMPh4Zho | @andredantan19 |
 | foam-sedan.jpg | https://unsplash.com/photos/black-car-covered-in-soap-suds-during-wash-bCQSrcYghJI | @_willpic |
 | foam-suv.jpg | https://unsplash.com/photos/a-dark-suv-covered-in-soap-at-a-car-wash-SyvBZqordVQ | @avenir_visuals |
@@ -34,6 +33,6 @@ Each one is re-graded by `scripts/grade.mjs` into `src/assets/photos/`.
 
 | File | Source |
 |---|---|
-| studio-car.jpg, studio-car-gloss.jpg, studio-car-phone.jpg | Rendered from the hero's 3D scene by `scripts/car-stills.mjs`. Car: "FREE 1975 Porsche 911 (930) Turbo" by Karol Miklas (Lionsharp Studios), CC BY 4.0 (https://sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e); stickers, crest, plates and tyre lettering removed, re-materialled. Credited in the footer and README.md. |
+| studio-car.jpg, studio-car-gloss.jpg, studio-car-phone.jpg, wash-car.jpg | Rendered from the hero's 3D scene by `scripts/car-stills.mjs`. Car: "FREE 1975 Porsche 911 (930) Turbo" by Karol Miklas (Lionsharp Studios), CC BY 4.0 (https://sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e); stickers, crest, plates and tyre lettering removed, re-materialled. Credited in the footer and README.md. |
 
 sedan-dark.jpg is no longer used (the 3D studio replaced it as the desktop hero).

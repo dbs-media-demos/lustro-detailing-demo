@@ -38,11 +38,13 @@ export type LineSpot = { x: number; y: number; afterLeft: boolean; alpha: number
 
 /** A frame of reference the canvas crops like `object-fit: cover`, so it lines up with the still. */
 export type Frame = { w: number; h: number; x: number; y: number; shift: number; xNarrow?: number };
-export type StillView = "desktop" | "phone";
+export type StillView = "desktop" | "phone" | "wash";
 
 // xNarrow: below a 3:2 hero the crop moves right (the .hero-still container query in globals.css)
 export const DESKTOP_FRAME: Frame = { w: 2400, h: 1500, x: 0.6, y: 0.5, shift: 0.205, xNarrow: 0.82 };
 export const PHONE_FRAME: Frame = { w: 1200, h: 960, x: 0.5, y: 0.5, shift: 0 };
+// the wash section's base (scripts/car-stills.mjs → wash-car.jpg): a close front three-quarter
+export const WASH_FRAME: Frame = { w: 2560, h: 1600, x: 0.5, y: 0.5, shift: 0.05 };
 
 const INK = new THREE.Color("#07080a");
 const CYC_LOW = new THREE.Color("#121419");
@@ -52,6 +54,7 @@ const TARGET = new THREE.Vector3(0, 0.6, 0);
 const POSE_A = { az: 0.9, el: 0.12, dist: 13.3, fov: 22, tx: -0.05 };
 const POSE_B = { az: 1.2, el: 0.05, dist: 11.2, fov: 22, tx: 0.3 };
 const PHONE_POSE = { az: 0.9, el: 0.12, dist: 9.6, fov: 24, tx: 0 };
+const WASH_POSE = { az: 0.62, el: 0.2, dist: 7.6, fov: 24, tx: 0 };
 // the polish line, as a share of the car's length from the nose
 const LINE_REST = 0.44; // the still: nose, front wing and half the door done
 const LINE_INTRO = 0.6; // after the arrival
@@ -447,6 +450,7 @@ export async function createStudio(
   const lampMats: THREE.MeshStandardMaterial[] = [];
   car.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
+    o.userData.car = true; // scripts/paint-mask.mjs cuts the wash still's silhouette by this
     const m = o.material as THREE.MeshStandardMaterial;
     const name = m.name;
     if (name === "paint") {
@@ -557,7 +561,7 @@ export async function createStudio(
   };
 
   const placeCamera = (p: number, view: StillView | "live") => {
-    const P = view === "phone" ? PHONE_POSE : null;
+    const P = view === "phone" ? PHONE_POSE : view === "wash" ? WASH_POSE : null;
     const t = ease(clamp01(p));
     const az = P ? P.az : THREE.MathUtils.lerp(POSE_A.az, POSE_B.az, t) + pointer.x * 0.05;
     const el = P ? P.el : THREE.MathUtils.lerp(POSE_A.el, POSE_B.el, t) + pointer.y * 0.02;
@@ -770,7 +774,7 @@ export async function createStudio(
       request();
     },
     still: (view, gloss = view === "phone") => {
-      frame = view === "phone" ? PHONE_FRAME : DESKTOP_FRAME;
+      frame = view === "phone" ? PHONE_FRAME : view === "wash" ? WASH_FRAME : DESKTOP_FRAME;
       pointer.x = pointer.y = pointer.tx = pointer.ty = 0;
       turn = 0;
       setLamps(1);

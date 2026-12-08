@@ -3,6 +3,9 @@
 //   src/assets/photos/studio-car.jpg        2400 x 1500, desktop framing (DESKTOP_FRAME), the 50/50 (/)
 //   src/assets/photos/studio-car-gloss.jpg  2400 x 1500, the same frame fully corrected (/v2's swirl check)
 //   src/assets/photos/studio-car-phone.jpg  1080 x 864, phone framing (PHONE_FRAME), fully corrected
+//   src/assets/photos/wash-car.jpg          2560 x 1600, the wash section's close front three-quarter
+//                                           (WASH_FRAME), fully corrected; its silhouette for the dust
+//                                           and foam comes from scripts/paint-mask.mjs (wash-mask.webp)
 // Run again after changing the scene, a pose or a frame.
 //
 // Needs esbuild and playwright (with a Chromium) somewhere node can resolve them, e.g. a scratch folder:
@@ -51,6 +54,7 @@ for (const [view, w, h, file, width, gloss] of [
   ["desktop", 2400, 1500, "studio-car.jpg", 2400, false],
   ["desktop", 2400, 1500, "studio-car-gloss.jpg", 2400, true],
   ["phone", 1200, 960, "studio-car-phone.jpg", 1080, true],
+  ["wash", 2560, 1600, "wash-car.jpg", 2560, true],
 ]) {
   if (only && !file.includes(only)) continue;
   const url = await page.evaluate(([v, w, h, g]) => window.snap(v, w, h, g), [view, w, h, gloss]);

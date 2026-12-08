@@ -773,6 +773,11 @@ details[open] .blade::after {
 
 /* Wash photo on phones: a sheet of road dust pushed off left to right. Two opposite transforms
    keep the dust still while its edge moves, so it stays on the compositor. Finished by default. */
+/* the wash: dust, foam and water cut to the car's silhouette (same cover crop as wash-car.jpg) */
+.wash-mask {
+  -webkit-mask: url("/wash/wash-mask.webp") center / cover no-repeat;
+  mask: url("/wash/wash-mask.webp") center / cover no-repeat;
+}
 .rinse {
   position: absolute;
   inset: 0;
