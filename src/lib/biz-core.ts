@@ -130,6 +130,15 @@ const logoOf = (l: unknown): BizLogo | null => {
   return typeof svg === "string" && svg.trim() ? { svg } : null;
 };
 
+/** The CRM can send a Serbian lead's hours with English day names ("Mon–Sat 9–20"): put them in Serbian. */
+const SR_DAYS: Record<string, string> = { Mon: "Pon", Tue: "Uto", Wed: "Sre", Thu: "Čet", Fri: "Pet", Sat: "Sub", Sun: "Ned" };
+const srHours = (v: string) =>
+  v
+    .replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?/g, (_, d: string) => SR_DAYS[d])
+    .replace(/\bDaily\b/gi, "Svaki dan")
+    .replace(/\bClosed\b/gi, "Zatvoreno")
+    .replace(/\b24\/7\b/, "Non-stop");
+
 /** What the CRM sends (GET /api/demos/public/<token>) → a preview Biz. */
 export function bizFromCrm(b: Record<string, unknown> & { address: Biz["address"] }, fallbackTz: string): Biz {
   const s = (v: unknown) => (typeof v === "string" ? v : "");
@@ -145,7 +154,7 @@ export function bizFromCrm(b: Record<string, unknown> & { address: Biz["address"
     address: b.address,
     timezone: s(b.timezone) || fallbackTz,
     hours,
-    hoursSummary: s(b.hoursSummary),
+    hoursSummary: b.lang === "sr" ? srHours(s(b.hoursSummary)) : s(b.hoursSummary),
     rating: (b.rating as Biz["rating"]) ?? null,
     preview: true,
     logo: logoOf(b.logo),
