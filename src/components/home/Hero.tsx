@@ -9,6 +9,7 @@ import studioCarPhone from "@/assets/photos/studio-car-phone.jpg";
 import heroWork from "@/assets/photos/polish-black.jpg";
 import { useBiz } from "@/components/preview/BizContext";
 import { PhoneIcon } from "@/components/layout/MobileBar";
+import { DemoPill } from "@/components/layout/DemoPill";
 import { OpenBadge } from "@/components/ui/OpenBadge";
 import { num, telOf } from "@/lib/biz-core";
 import { useT } from "@/lib/i18n";
@@ -322,6 +323,7 @@ export function Hero({ kind = "3d" }: { kind?: HeroKind }) {
           {t("See prices")}
           <Arrow />
         </a>
+        <DemoPill inline />
       </div>
 
       <div className="anim-fade mt-12 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-6 text-sm short:mt-8 short:pt-5 phone:hidden" style={{ "--d": "0.4s" } as CSSProperties}>
