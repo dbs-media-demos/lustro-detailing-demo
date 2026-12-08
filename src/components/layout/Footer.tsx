@@ -89,17 +89,6 @@ export function Footer() {
         <p data-no-translate>
           © {year} {biz.name}
         </p>
-        {/* the hero car's licence (CC BY 4.0) asks for this line */}
-        <p>
-          {t("3D car:")}{" "}
-          <a href="https://sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e" className="hover:text-pearl" rel="noopener" target="_blank" data-no-translate>
-            1975 Porsche 911 (930) Turbo, Karol Miklas
-          </a>
-          ,{" "}
-          <a href="https://creativecommons.org/licenses/by/4.0/" className="hover:text-pearl" rel="noopener license" target="_blank" data-no-translate>
-            CC BY 4.0
-          </a>
-        </p>
         <p>
           {t("Design & development:")}{" "}
           <a href={agencyUrl} className="text-pearl hover:text-volt" data-no-translate>
@@ -107,6 +96,17 @@ export function Footer() {
           </a>
         </p>
       </div>
+      {/* the 3D car's licence (CC BY 4.0) asks for this credit: the footer's last line, legal-small */}
+      <p className="mt-4 text-[0.62rem] leading-snug tracking-[0.01em] text-mist/70 sm:text-right">
+        {t("3D car:")}{" "}
+        <a href="https://sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e" className="underline-offset-2 hover:text-pearl hover:underline" rel="noopener" target="_blank" data-no-translate>
+          1975 Porsche 911 (930) Turbo, Karol Miklas
+        </a>
+        ,{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/" className="underline-offset-2 hover:text-pearl hover:underline" rel="noopener license" target="_blank" data-no-translate>
+          CC BY 4.0
+        </a>
+      </p>
     </footer>
   );
 }
